@@ -1,251 +1,220 @@
-import java.util.*;
+ # 📦 Inventory Management System
 
-// Inventory Management System
-public class InventoryManagementSystem {
+A simple **Java Console-Based Inventory Management System** that helps manage products, update stock, track inventory transactions, and search products efficiently. This project demonstrates the use of **Object-Oriented Programming (OOP)**, Java Collections, and menu-driven programming.
 
-    // Product Class
-    static class Product {
-        int productId;
-        String productName;
-        int quantity;
-        double price;
+---
 
-        Product(int productId, String productName, int quantity, double price) {
-            this.productId = productId;
-            this.productName = productName;
-            this.quantity = quantity;
-            this.price = price;
-        }
-    }
+## ✨ Features
 
-    // Transaction Class
-    static class Transaction {
-        int transactionId;
-        String type;
-        int productId;
-        String productName;
-        int quantity;
+- ➕ Add New Products
+- 📋 View All Products
+- 📥 Stock In (Increase Product Quantity)
+- 📤 Stock Out (Decrease Product Quantity)
+- 📝 View Transaction History
+- 🔍 Search Products by ID
+- 📊 Inventory Management Using HashMap
+- 📑 Transaction Tracking
 
-        Transaction(int transactionId, String type,
-                    int productId, String productName, int quantity) {
+---
 
-            this.transactionId = transactionId;
-            this.type = type;
-            this.productId = productId;
-            this.productName = productName;
-            this.quantity = quantity;
-        }
-    }
+## 🛠️ Technologies Used
 
-    static Scanner sc = new Scanner(System.in);
+- Java
+- Object-Oriented Programming (OOP)
+- HashMap
+- ArrayList
+- Scanner Class
+- Java Collections Framework
 
-    static HashMap<Integer, Product> inventory = new HashMap<>();
-    static ArrayList<Transaction> transactions = new ArrayList<>();
+---
 
-    static int transactionCounter = 1;
+## 📂 Project Structure
 
-    // Add Product
-    public static void addProduct() {
+```
+InventoryManagementSystem.java
+│
+├── InventoryManagementSystem
+│   ├── Main Menu
+│   ├── Add Product
+│   ├── View Products
+│   ├── Stock In
+│   ├── Stock Out
+│   ├── Search Product
+│   └── View Transactions
+│
+├── Product Class
+└── Transaction Class
+```
 
-        System.out.print("Enter Product ID: ");
-        int id = sc.nextInt();
-        sc.nextLine();
+---
 
-        System.out.print("Enter Product Name: ");
-        String name = sc.nextLine();
+## 🚀 Getting Started
 
-        System.out.print("Enter Quantity: ");
-        int qty = sc.nextInt();
+### 1. Clone the Repository
 
-        System.out.print("Enter Price: ");
-        double price = sc.nextDouble();
+```bash
+git clone https://github.com/your-username/inventory-management-system.git
+```
 
-        Product product = new Product(id, name, qty, price);
+### 2. Navigate to the Project
 
-        inventory.put(id, product);
+```bash
+cd inventory-management-system
+```
 
-        System.out.println("Product Added Successfully!");
-    }
+### 3. Compile the Program
 
-    // View Products
-    public static void viewProducts() {
+```bash
+javac InventoryManagementSystem.java
+```
 
-        if (inventory.isEmpty()) {
-            System.out.println("No Products Available!");
-            return;
-        }
+### 4. Run the Program
 
-        System.out.println("\n===== Product List =====");
+```bash
+java InventoryManagementSystem
+```
 
-        for (Product p : inventory.values()) {
+---
 
-            System.out.println("Product ID   : " + p.productId);
-            System.out.println("Product Name : " + p.productName);
-            System.out.println("Quantity     : " + p.quantity);
-            System.out.println("Price        : " + p.price);
-            System.out.println("----------------------------");
-        }
-    }
+## 📋 Main Menu
 
-    // Stock In
-    public static void stockIn() {
+```
+===== Inventory Management System =====
 
-        System.out.print("Enter Product ID: ");
-        int id = sc.nextInt();
+1. Add Product
+2. View Products
+3. Stock In
+4. Stock Out
+5. View Transactions
+6. Search Product
+7. Exit
+```
 
-        Product p = inventory.get(id);
+---
 
-        if (p == null) {
-            System.out.println("Product Not Found!");
-            return;
-        }
+## 📖 Features Overview
 
-        System.out.print("Enter Quantity to Add: ");
-        int qty = sc.nextInt();
+### ➕ Add Product
 
-        p.quantity += qty;
+Add a new product by entering:
 
-        transactions.add(new Transaction(
-                transactionCounter++,
-                "STOCK IN",
-                p.productId,
-                p.productName,
-                qty
-        ));
+- Product ID
+- Product Name
+- Quantity
+- Price
 
-        System.out.println("Stock Updated Successfully!");
-    }
+### 📋 View Products
 
-    // Stock Out
-    public static void stockOut() {
+Displays all available products along with:
 
-        System.out.print("Enter Product ID: ");
-        int id = sc.nextInt();
+- Product ID
+- Product Name
+- Quantity
+- Price
 
-        Product p = inventory.get(id);
+### 📥 Stock In
 
-        if (p == null) {
-            System.out.println("Product Not Found!");
-            return;
-        }
+Increase the quantity of an existing product.
 
-        System.out.print("Enter Quantity to Remove: ");
-        int qty = sc.nextInt();
+### 📤 Stock Out
 
-        if (qty > p.quantity) {
-            System.out.println("Insufficient Stock!");
-            return;
-        }
+Reduce product quantity while preventing stock from becoming negative.
 
-        p.quantity -= qty;
+### 📝 Transaction History
 
-        transactions.add(new Transaction(
-                transactionCounter++,
-                "STOCK OUT",
-                p.productId,
-                p.productName,
-                qty
-        ));
+Every stock update is recorded with:
 
-        System.out.println("Stock Removed Successfully!");
-    }
+- Transaction ID
+- Transaction Type (Stock In / Stock Out)
+- Product ID
+- Product Name
+- Quantity
 
-    // View Transactions
-    public static void viewTransactions() {
+### 🔍 Search Product
 
-        if (transactions.isEmpty()) {
-            System.out.println("No Transactions Found!");
-            return;
-        }
+Search for a product quickly using its Product ID.
 
-        System.out.println("\n===== Transaction History =====");
+---
 
-        for (Transaction t : transactions) {
+## 🧱 OOP Concepts Used
 
-            System.out.println("Transaction ID : " + t.transactionId);
-            System.out.println("Type           : " + t.type);
-            System.out.println("Product ID     : " + t.productId);
-            System.out.println("Product Name   : " + t.productName);
-            System.out.println("Quantity       : " + t.quantity);
-            System.out.println("-------------------------------");
-        }
-    }
+- Classes & Objects
+- Constructors
+- Encapsulation
+- Static Members
+- Method Organization
+- Object Composition
 
-    // Search Product
-    public static void searchProduct() {
+---
 
-        System.out.print("Enter Product ID to Search: ");
-        int id = sc.nextInt();
+## 📊 Data Structures Used
 
-        Product p = inventory.get(id);
+| Data Structure | Purpose |
+|---------------|---------|
+| `HashMap<Integer, Product>` | Stores inventory for fast product lookup |
+| `ArrayList<Transaction>` | Stores transaction history |
+| `Scanner` | Handles user input |
 
-        if (p == null) {
-            System.out.println("Product Not Found!");
-            return;
-        }
+---
 
-        System.out.println("\n===== Product Details =====");
-        System.out.println("Product ID   : " + p.productId);
-        System.out.println("Product Name : " + p.productName);
-        System.out.println("Quantity     : " + p.quantity);
-        System.out.println("Price        : " + p.price);
-    }
+## 💻 Example Output
 
-    // Main Method
-    public static void main(String[] args) {
+```
+===== Inventory Management System =====
 
-        int choice;
+1. Add Product
+2. View Products
+3. Stock In
+4. Stock Out
+5. View Transactions
+6. Search Product
+7. Exit
 
-        do {
+Enter Your Choice: 1
 
-            System.out.println("\n===== Inventory Management System =====");
-            System.out.println("1. Add Product");
-            System.out.println("2. View Products");
-            System.out.println("3. Stock In");
-            System.out.println("4. Stock Out");
-            System.out.println("5. View Transactions");
-            System.out.println("6. Search Product");
-            System.out.println("7. Exit");
+Enter Product ID: 101
+Enter Product Name: Laptop
+Enter Quantity: 10
+Enter Price: 55000
 
-            System.out.print("Enter Your Choice: ");
-            choice = sc.nextInt();
+Product Added Successfully!
+```
 
-            switch (choice) {
+---
 
-                case 1:
-                    addProduct();
-                    break;
+## 🔮 Future Enhancements
 
-                case 2:
-                    viewProducts();
-                    break;
+- 🗑️ Delete Product
+- ✏️ Update Product Details
+- 💾 File Handling for Data Persistence
+- 🗄️ MySQL Database Integration
+- 🔐 User Authentication
+- 📉 Low Stock Alerts
+- 📈 Inventory Reports
+- 📅 Date & Time in Transactions
+- 🔎 Search by Product Name
+- 🖥️ GUI using Java Swing or JavaFX
 
-                case 3:
-                    stockIn();
-                    break;
+---
 
-                case 4:
-                    stockOut();
-                    break;
+## 🤝 Contributing
 
-                case 5:
-                    viewTransactions();
-                    break;
+Contributions are welcome!
 
-                case 6:
-                    searchProduct();
-                    break;
+1. Fork the repository.
+2. Create a new feature branch.
+3. Commit your changes.
+4. Push your branch.
+5. Open a Pull Request.
 
-                case 7:
-                    System.out.println("Exiting System...");
-                    break;
+---
 
-                default:
-                    System.out.println("Invalid Choice!");
-            }
+## 📄 License
 
-        } while (choice != 7);
+This project is licensed under the **MIT License**.
 
-        sc.close();
-    }
-}
+---
+
+## 👨‍💻 Author
+
+**MADHVENDRA PANDEY** 
